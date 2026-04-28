@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Securden Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #000;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #2e7d32;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        /* SEARCH */
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        input, select {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            min-width: 180px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        /* BUTTON */
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #43a047;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        .title {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Securden Dashboard</h1>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="card">
+        <div class="search-bar">
+            <input type="text" id="searchId" placeholder="Search by ID / Emp Code">
+            <input type="text" id="searchName" placeholder="Search by Name">
+
+            <select id="searchDept"></select>
+            <select id="searchShift"></select>
+
+            <button onclick="applyFilters()">Search</button>
+            <button onclick="resetFilters()">Reset</button>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+        <h3 class="title">All Employees</h3>
+
+        <table id="employeeTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Shift</th>
+                    <th>Emp Code</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+
+const API = "http://127.0.0.1:8000/api/employees/";
+const DEPT_API = "http://127.0.0.1:8000/api/departments/";
+const SHIFT_API = "http://127.0.0.1:8000/api/shifts/";
+
+let allEmployees = [];
+
+// LOAD EMPLOYEES
+function loadEmployees() {
+    fetch(API)
+    .then(res => res.json())
+    .then(data => {
+        allEmployees = data;
+        displayEmployees(data);
+    });
+}
+
+// DISPLAY
+function displayEmployees(data) {
+    let tbody = document.querySelector("#employeeTable tbody");
+    tbody.innerHTML = "";
+
+    data.forEach(emp => {
+        let row = `
+        <tr>
+            <td>${emp.id}</td>
+            <td>${emp.name}</td>
+            <td>${emp.department_details.name}</td>
+            <td>${emp.shift_details.name}</td>
+            <td>${emp.emp_code}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+    });
+}
+
+// FILTER
+function applyFilters() {
+    let idInput = document.getElementById("searchId").value.trim();
+    let name = document.getElementById("searchName").value.toLowerCase().trim();
+    let dept = document.getElementById("searchDept").value;
+    let shift = document.getElementById("searchShift").value;
+
+    let filtered = allEmployees.filter(emp => {
+
+        let matchId = true;
+
+        if (idInput) {
+            if (idInput.startsWith("EMP")) {
+                matchId = emp.emp_code.toLowerCase().includes(idInput.toLowerCase());
+            } else {
+                matchId = emp.id == parseInt(idInput);
+            }
+        }
+
+        let matchName = !name || emp.name.toLowerCase().includes(name);
+        let matchDept = !dept || emp.department == parseInt(dept);
+        let matchShift = !shift || emp.shift == parseInt(shift);
+
+        return matchId && matchName && matchDept && matchShift;
+    });
+
+    displayEmployees(filtered);
+}
+
+// RESET
+function resetFilters() {
+    document.getElementById("searchId").value = "";
+    document.getElementById("searchName").value = "";
+    document.getElementById("searchDept").value = "";
+    document.getElementById("searchShift").value = "";
+
+    displayEmployees(allEmployees);
+}
+
+// LOAD DROPDOWNS
+function loadFilters() {
+    fetch(DEPT_API)
+    .then(res => res.json())
+    .then(data => {
+        let select = document.getElementById("searchDept");
+        select.innerHTML = "<option value=''>All Departments</option>";
+
+        data.forEach(d => {
+            select.innerHTML += `<option value="${d.id}">${d.name}</option>`;
+        });
+    });
+
+    fetch(SHIFT_API)
+    .then(res => res.json())
+    .then(data => {
+        let select = document.getElementById("searchShift");
+        select.innerHTML = "<option value=''>All Shifts</option>";
+
+        data.forEach(s => {
+            select.innerHTML += `<option value="${s.id}">${s.name}</option>`;
+        });
+    });
+}
+
+// INIT
+loadEmployees();
+loadFilters();
+
+</script>
+
+</body>
+</html>

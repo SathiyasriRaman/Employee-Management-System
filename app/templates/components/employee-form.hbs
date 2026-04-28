@@ -1,0 +1,62 @@
+<h2 style="text-align:center; color:#1b7f3a; margin-bottom:20px;">
+  {{if employee.id "Edit Employee" "Add Employee"}}
+</h2>
+
+<div style="
+  max-width:900px;
+  margin:0 auto;
+  background:#f5f5f5;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+">
+
+  {{employee-form-fields
+    employee=employee
+    departments=departments
+    shifts=shifts
+    updateBasic=(action "updateBasic")
+    updateCab=(action "updateCab")
+    updateFood=(action "updateFood")
+    updateTax=(action "updateTax")
+  }}
+
+  <br><br><br>
+
+  <!-- BUTTONS -->
+  <div style="
+  position:sticky;
+  bottom:0;
+  background:#f5f5f5;
+  padding:15px;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  border-top:1px solid #ddd;
+">
+
+   {{#if onSave}}
+
+<div style="display:flex; justify-content:flex-end; gap:10px; margin-top:30px;">
+
+  <button
+    style="background:#1b7f3a; color:white; padding:10px 20px; border:none; border-radius:5px;"
+    {{action onSave employee}}
+  >
+    Save
+  </button>
+
+  <button
+    style="background:#ccc; padding:10px 20px; border:none; border-radius:5px;"
+    {{action onCancel}}
+  >
+    Cancel
+  </button>
+
+</div>
+
+{{/if}}
+
+  </div>
+
+</div>

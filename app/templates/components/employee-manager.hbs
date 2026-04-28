@@ -1,0 +1,27 @@
+{{#if isEditing}}
+
+  {{employee-form 
+    employee=selectedEmployee
+    departments=departments
+    shifts=shifts
+    onSave=(action "saveEmployee")
+    onCancel=(action "cancelEdit")
+  }}
+
+{{else}}
+
+  <div style="display:flex; justify-content:flex-end; margin-bottom:15px;">
+    <button 
+      style="padding:10px 20px; background:green; color:white;"
+      {{action "addEmployee"}}
+    >
+      + Add Employee
+    </button>
+  </div>
+
+  {{employee-table 
+    employees=employees 
+    onEdit=(action "editEmployee")
+  }}
+
+{{/if}}

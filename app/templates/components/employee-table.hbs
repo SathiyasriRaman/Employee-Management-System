@@ -1,0 +1,58 @@
+<div style="background:#eee; padding:20px; border-radius:10px; margin-bottom:20px; display:flex; gap:10px; flex-wrap:wrap;">
+
+  <!-- SEARCH -->
+  <input 
+    placeholder="Search Name / ID / Dept / Shift"
+    value={{searchText}}
+    oninput={{action "search" value="target.value"}}
+    style="padding:10px; flex:1;"
+  >
+
+  <!-- SORT -->
+  <select onchange={{action "sortBy" value="target.value"}} style="padding:10px;">
+    <option value="">Sort By</option>
+    <option value="salary">Highest Salary</option>
+    <option value="name">Name A-Z</option>
+  </select>
+
+  <!-- RESET -->
+  <button {{action "reset"}} style="padding:10px;">
+    Reset
+  </button>
+
+</div>
+
+<div style="background:#fff; padding:20px; border-radius:10px;">
+  <h2>All Employees</h2>
+
+  <table border="1" width="100%" cellpadding="10">
+    <thead style="background:green; color:white;">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Shift</th>
+        <th>Emp Code</th>
+        <th>Salary</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {{#each filteredEmployees as |emp|}}
+        <tr>
+          <td>{{emp.id}}</td>
+          <td>{{emp.name}}</td>
+          <td>{{emp.department_details.name}}</td>
+          <td>{{emp.shift_details.name}}</td>
+          <td>{{emp.emp_code}}</td>
+          <td>{{if emp.salary emp.salary.total_salary "N/A"}}</td>
+          <td>
+            <button {{action "edit" emp}}>Edit</button>
+            <button {{action "delete" emp}} style="color:red;">Delete</button>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

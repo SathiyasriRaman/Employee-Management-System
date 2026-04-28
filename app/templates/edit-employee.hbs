@@ -1,0 +1,27 @@
+{{employee-form
+  employee=model.employee
+  departments=model.departments
+  shifts=model.shifts
+}}
+  
+
+<br><br>
+
+<!-- 🔥 ADD BUTTONS HERE -->
+<div style="display:flex; justify-content:flex-end; gap:10px;">
+
+  <button
+    style="background:#1b7f3a; color:white; padding:10px 20px; border:none; border-radius:5px;"
+    {{action "saveEmployee" model.employee}}
+  >
+    Save
+  </button>
+
+  <button
+    style="background:#ccc; padding:10px 20px; border:none; border-radius:5px;"
+    {{action "goBack"}}
+  >
+    Cancel
+  </button>
+
+</div>

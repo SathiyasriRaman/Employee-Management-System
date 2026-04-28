@@ -1,0 +1,61 @@
+<h3 style="margin-bottom:10px;">Basic Details</h3>
+
+<div style="display:flex; gap:10px; margin-bottom:20px;">
+  <input placeholder="Name"
+    style="flex:1; padding:10px;"
+    value={{employee.name}}
+    oninput={{action (mut employee.name) value="target.value"}}>
+
+  <input placeholder="Email"
+    style="flex:1; padding:10px;"
+    value={{employee.email}}
+    oninput={{action (mut employee.email) value="target.value"}}>
+</div>
+
+<h3>Department & Shift</h3>
+
+<div style="display:flex; gap:10px; margin-bottom:20px;">
+
+  <select style="flex:1; padding:10px;"
+    onchange={{action (mut employee.department) value="target.value"}}>
+    <option value="">Select Department</option>
+    {{#each departments as |d|}}
+      <option value={{d.id}}>{{d.name}}</option>
+    {{/each}}
+  </select>
+
+  <select style="flex:1; padding:10px;"
+    onchange={{action (mut employee.shift) value="target.value"}}>
+    <option value="">Select Shift</option>
+    {{#each shifts as |s|}}
+      <option value={{s.id}}>{{s.name}}</option>
+    {{/each}}
+  </select>
+
+</div>
+
+<h3>Salary Details</h3>
+
+<div style="display:flex; gap:10px;">
+
+  <input placeholder="Basic"
+    style="flex:1; padding:10px;"
+    value={{employee.salary.basic_salary}}
+    oninput={{action updateBasic value="target.value"}}>
+
+  <input placeholder="Cab"
+    style="flex:1; padding:10px;"
+    value={{employee.salary.cab_allowance}}
+    oninput={{action updateCab value="target.value"}}>
+
+  <input placeholder="Food"
+    style="flex:1; padding:10px;"
+    value={{employee.salary.food_allowance}}
+    oninput={{action updateFood value="target.value"}}>
+
+  <input placeholder="Tax"
+    style="flex:1; padding:10px;"
+    value={{employee.salary.tax}}
+    oninput={{action updateTax value="target.value"}}>
+
+</div>
